@@ -12,5 +12,12 @@ export function createClient(config: ClientConfig = {}) {
         )
     }
 
-    return createPrismicClient(repositoryName, config)
+    return createPrismicClient(repositoryName, {
+        ...config,
+        fetchOptions: {
+            cache: "force-cache",
+            next: { tags: ["prismic"] },
+            ...config.fetchOptions,
+        },
+    })
 }
