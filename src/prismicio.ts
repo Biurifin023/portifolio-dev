@@ -2,6 +2,8 @@ import {
     createClient as createPrismicClient,
     type ClientConfig,
 } from "@prismicio/client"
+// Augmenta RequestInitLike com opções `next` do App Router.
+import "@prismicio/next"
 
 export const repositoryName = process.env.NEXT_PUBLIC_PRISMIC_ENVIRONMENT
 
